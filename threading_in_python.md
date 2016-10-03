@@ -75,27 +75,22 @@
   - tools:
     - python 2.7, `time`, `threading`, `multiprocessing`
     - cpuset
-  - workload:
-    - cpu: simple counter
+  - **cpu workload:** simple counter
 ```python
-        def workload(load):
-            while load > 0:
-              load -= 1
+    def workload(load):
+        while load > 0:
+          load -= 1
 ```
-    - i/o: read/write to file
+  - **i/o workload:** send to / recv  from zmq socket
+  - **mixed workload:** do both
+
+  - split workloads load over processes / threads
 ```python
-        def workload(load):
-            while load > 0:
-            load -= 1
-```
-    - split load over processes / threads
-```python
-        # run n times serial
-        N    = 4
-        LOAD = 1000 * 1000 * 1000
-        load = LOAD / N
-        for n in range(N):
-            Thread(workload(load))
+    N    = 4
+    LOAD = 1000 * 1000 * 1000
+    load = LOAD / N
+    for n in range(N):
+        Thread(workload(load))
 ```
 
 ## Results:
