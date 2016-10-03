@@ -83,7 +83,6 @@
 ```
   - **i/o workload:** send to / recv  from zmq socket
   - **mixed workload:** do both
-
   - split workloads load over processes / threads
 ```python
     N    = 4
