@@ -78,13 +78,13 @@
 
       - thread-safety is impossibly
         - no sys.exit()  :  https://bugs.python.org/issue6634  (08/2009) 
-        - no termination :  https://bugs.python.org/issue23395 (02/2015)
+        - no termination :  https://bugs.python.org/issue23395 (02/2015)<br/>
                             https://bugs.python.org/issue21963 (07/2014)
         - non-detacheable:  https://bugs.python.org/issue21963 (07/2014) 
-      --> detour 'threads_and_signals.txt'
+      --> detour [[threads_and_signals]]
 
       - performance *decreases* with threading
-      --> detour 'threading_in_python.txt'
+      --> detour [[threading_in_python]]
 
 
   - multiprocessing
@@ -99,9 +99,9 @@
     - Python supports multiprocessing, but
       - it is broken beyond redemption
         - zombification  : https://bugs.python.org/issue24862 (08/2015)
-        - uninterruptable: https://bugs.python.org/issue21895 (07/2014)
+        - uninterruptable: https://bugs.python.org/issue21895 (07/2014)<br/>
                            https://bugs.python.org/issue27889 (08/2016)
-        - unthreadable   : https://bugs.python.org/issue23395 (02/2015)
+        - unthreadable   : https://bugs.python.org/issue23395 (02/2015)<br/>
                            https://bugs.python.org/issue21963 (07/2014)
         - segfaulting    : https://bugs.python.org/issue1856  (01/2008)
 
