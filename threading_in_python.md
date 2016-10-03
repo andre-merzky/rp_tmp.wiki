@@ -97,7 +97,7 @@
 ### CPU bound
 
 | cores  |      N | serial | thread | procs  |
-|--------|--------|--------|--------|--------|
+|   ---: |   ---: |   ---: |   ---: |   ---: |
 |        |        |        |        |        |
 |     1  |      1 |     29 |     31 |     33 |
 |        |      2 |     27 |     30 |     29 |
@@ -122,7 +122,7 @@
 Actually, more threads are used underneath (ZMQ internal)
 
 | cores  |      N | serial | thread | procs  |
-|--------|--------|--------|--------|--------|
+|   ---: |   ---: |   ---: |   ---: |   ---: |
 |        |        |        |        |        |
 |     1  |      1 |      - |      - |      - |
 |        |      2 |      - |     36 |     48 |
@@ -144,7 +144,7 @@ Actually, more threads are used underneath (ZMQ internal)
 ### IO / CPU mix
 
 | cores  |      N | serial | thread | procs  |
-|--------|--------|--------|--------|--------|
+|   ---: |   ---: |   ---: |   ---: |   ---: |
 |        |        |        |        |        |
 |     1  |      1 |      - |      - |      - |
 |        |      2 |      - |      - |      - |
