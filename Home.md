@@ -3,31 +3,29 @@
 
 ## What is RP?  (Main Objectives)
 
-  - RP is a system which performs a series of 
-    operations on certain entities (Pilots, CUs, [DUs]):
-  
-      - Pilot:
-        - create
-        - submit
-        - bootstrap
-        - run
-        - finalize
-    
-      - CUs:
-        - create
-        - bind to pilot
-        - stage data
-        - assign to core(s)
-        - execute and collect
-        - stage data
-        - finalize
+RP is a system which performs a series of 
+operations on certain entities (Pilots, CUs, [DUs]):
+
+  - Pilot:
+    - create
+    - submit
+    - bootstrap
+    - run
+    - finalize
+  - CUs:
+    - create
+    - bind to pilot
+    - stage data
+    - assign to core(s)
+    - execute and collect
+    - stage data
+    - finalize
 
 
-  - RP is a framework + API which is supports application level
-    decisions on the ordering and details of the above operations
+RP is a framework + API which is supports application level
+decisions on the ordering and details of the above operations
 
-    - this implies timely information flow from RP (and below) to
-      the application
+  - this implies timely information flow from RP (and below) to the application
 
 
 ## Performance Constraints
@@ -50,8 +48,7 @@
     - submission host might be a small machine
     - network connectivity might be high latency / low bandwidth
     - data can originally sit anywhere
-  - API and upper layer of RP in Python
-  
+  - API and upper layer of RP are written in Python
   - we will not solve:
     - data transfer over weak links
     - tunnelling through firewalls
@@ -60,55 +57,55 @@
   
 ## Architecture Options:
   
-  - tight loop / event loop: single thread, single process
-    - see nodejs -- can be fast
-    - blocks on data staging (parts of I/O blocking can be handled)
-    - blocks on CPU bound activity
-    - notifications are late or pull based
-    - doubtful it scales with #Pilots/#CUs (at least not in Python)
-    --> Ugh, no.
+### Tight Loop / Event Loop: 
+
+  - single thread, single process
+  - see nodejs -- can be fast
+  - blocks on data staging (parts of I/O blocking can be handled)
+  - blocks on CPU bound activity
+  - notifications are late or pull based
+  - doubtful it scales with #Pilots/#CUs (at least not in Python)
+    - -> Ugh, no.
 
   
-  - multithreading
+### Multithreading
 
-    - op and entity concurrency easy
-    - notification flow to application easy (callbacks)
+  - op and entity concurrency easy
+  - notification flow to application easy (callbacks)
 
-    - Python supports multithreading, but
+Python supports multithreading, but
 
-      - thread-safety is impossibly
-        - no sys.exit()  :  https://bugs.python.org/issue6634  (08/2009) 
-        - no termination :  https://bugs.python.org/issue23395 (02/2015)<br/>
-                            https://bugs.python.org/issue21963 (07/2014)
-        - non-detacheable:  https://bugs.python.org/issue21963 (07/2014) 
-      --> detour [[threads_and_signals]]
+  - thread-safety is impossibly
+    - no sys.exit()  :  https://bugs.python.org/issue6634  (08/2009) 
+    - no termination :  https://bugs.python.org/issue23395 (02/2015)<br/>
+                        https://bugs.python.org/issue21963 (07/2014)
+    - non-detacheable:  https://bugs.python.org/issue21963 (07/2014) 
+    - -> detour [[threads_and_signals]]
+  - performance *decreases* with threading
+    - -> detour [[threading_in_python]]
 
-      - performance *decreases* with threading
-      --> detour [[threading_in_python]]
 
+### Multiprocessing
 
-  - multiprocessing
+  - performance is great
+    - -> detour [[threading_in_python]]
 
-    - performance is great
-    --> detour 'threading_in_python.txt'
+  - concurrency on ops and entities is not simple, but ok
+  - information flow to application is not simple either (comm channel)
+    - mix with threading / callbacks is *hard*
+  - Python supports multiprocessing, but
+    - it is broken beyond redemption
+      - zombification  : https://bugs.python.org/issue24862 (08/2015)
+      - uninterruptable: https://bugs.python.org/issue21895 (07/2014)<br/>
+                         https://bugs.python.org/issue27889 (08/2016)
+      - unthreadable   : https://bugs.python.org/issue23395 (02/2015)<br/>
+                         https://bugs.python.org/issue21963 (07/2014)
+      - segfaulting    : https://bugs.python.org/issue1856  (01/2008)
 
-    - concurrency on ops and entities is not simple, but ok
-    - information flow to application is not simple either (comm channel)
-      - mix with threading / callbacks is *hard*
-
-    - Python supports multiprocessing, but
-      - it is broken beyond redemption
-        - zombification  : https://bugs.python.org/issue24862 (08/2015)
-        - uninterruptable: https://bugs.python.org/issue21895 (07/2014)<br/>
-                           https://bugs.python.org/issue27889 (08/2016)
-        - unthreadable   : https://bugs.python.org/issue23395 (02/2015)<br/>
-                           https://bugs.python.org/issue21963 (07/2014)
-        - segfaulting    : https://bugs.python.org/issue1856  (01/2008)
-
-    - some of the problems can be avoided by fork/exec
-      - this would be unexpected for a library
-      - solves some of the locking problems
-      - signaling and termination problems mostly remain
+  - some of the problems can be avoided by fork/exec
+    - this would be unexpected for a library
+    - solves some of the locking problems
+    - signaling and termination problems mostly remain
 
 
 ## Observations:
