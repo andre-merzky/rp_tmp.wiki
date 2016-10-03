@@ -1,6 +1,6 @@
 ## Threads and Signals:
 
-  - signal handlers on C-level do *not* clal back into Python 
+  - signal handlers on C-level do *not* call back into Python 
 
     - instead, they set a flag, and the Python interpreter
       opportunistically checks for those flags (~100 op-codes)
